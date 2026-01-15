@@ -1,4 +1,5 @@
 name: Despliegue Automático Edgar
+
 on:
   push:
     branches:
@@ -8,18 +9,22 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: 🚚 Obtener código
+      - name: 🚚 Obtener código de GitHub
         uses: actions/checkout@v3
 
-      - name: 📂 Subir a AwardSpace
+      - name: 📂 Sincronizar con AwardSpace
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
+          # Datos de conexión (deben estar en Settings > Secrets)
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
-          # IMPORTANTE: No toca la carpeta de WordPress
+          
+          # RUTA DE DESTINO: Indica la carpeta de tu dominio
           server-dir: edgartu.atwebpages.com/
+          
+          # SEGURIDAD: No borra la carpeta de WordPress ni archivos de Git
           exclude: |
             **/wp/**
             .git*
